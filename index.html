@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Miko Angelo Gallaza | Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+<!-- Hero Section -->
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-img-wrapper">
+      <img src="Image/GradPic.jpg" alt="Miko Angelo Gallaza" class="hero-img">
+      <span class="glow-ring"></span>
+    </div>
+    <h1>Hello, I'm <span class="highlight">Miko Angelo Gallaza</span></h1>
+
+    <h2>
+      I'm a <span class="typing"></span>
+    </h2>
+  <section class="about">
+    <h2>About Me</h2>
+    <p>
+      I am a talented, dedicated, and self-motivated BSIT graduate with a strong interest
+      in software development and programming. Passionate about learning new technologies
+      and continuously improving my skills.
+    </p>
+  </section>
+
+  </div>
+</section>
+  </header>
+
+  <!-- Education -->
+  <section class="education">
+    <h2>Education</h2>
+    <div class="card">
+      <h3>Bachelor of Science in Information Technology</h3>
+      <p>COLEGIO DE SAN GABRIEL ARCANGEL INC – 2021 - 2025</p>
+    </div>
+    <div class="card">
+      <h3>Senior High School – ICT Strand</h3>
+      <p>IMMACULATE CONCEPTION POLYTECHNIC – 2019 - 2021</p>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="projects">
+    <h2>Projects</h2>
+    <div class="projects-grid">
+      <div class="card">
+        <h3 class="project-title">Student Assessment System</h3>
+        <p>A web application that helps evaluate and rate students’ answers automatically.</p>
+      </div>
+
+      <div class="card">
+        <h3 class="project-title">Daily Time Record System</h3>
+        <p>A system to track employee attendance with database integration.</p>
+      </div>
+
+      <div class="card">
+        <h3 class="project-title">Food Advertising Website</h3>
+        <p>A modern website showcasing food ads with interactive UI.</p>
+      </div>
+
+      <div class="card">
+        <h3 class="project-title">Simple Farming Game</h3>
+        <p>A Roblox Studio project that simulates farming and harvesting mechanics.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+<section class="skills">
+  <h2>Skills & Technologies</h2>
+    <div class="skills-container">
+        <span class="skill-badge">C#</span>
+        <span class="skill-badge">C++</span>
+        <span class="skill-badge">C</span>
+        <span class="skill-badge">Java</span>
+        <span class="skill-badge">JavaScript</span>
+        <span class="skill-badge">PHP</span>
+        <span class="skill-badge">HTML/CSS</span>
+        <span class="skill-badge">VB.NET</span>
+        <span class="skill-badge">MySQL</span>
+    </div>
+</section>
+
+  <!-- Contact -->
+  <footer>
+    <h2>Contact</h2>
+    <p>Email: <a href="mailto:mikoangelogallaza0108@gmail.com">mikoangelogallaza0108@gmail.com</a></p>
+    <p>Phone: (+63)961-790-5346</p>
+    <p>
+      <a href="https://www.linkedin.com/in/miko-angelo-gallaza-100764271/" target="_blank">LinkedIn</a>
+    </p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // Typing effect
+    const typingElement = document.querySelector(".typing");
+const skills = ["Frontend Developer", "Backend Developer", "Web Developer"];
+let skillIndex = 0;
+let charIndex = 0;
+let currentSkill = "";
+let isDeleting = false;
+
+function typeEffect() {
+  currentSkill = skills[skillIndex];
+  if (isDeleting) {
+    typingElement.textContent = currentSkill.substring(0, charIndex--);
+  } else {
+    typingElement.textContent = currentSkill.substring(0, charIndex++);
+  }
+
+  if (!isDeleting && charIndex === currentSkill.length + 1) {
+    isDeleting = true;
+    setTimeout(typeEffect, 1000); // pause after full word
+    return;
+  } else if (isDeleting && charIndex === 0) {
+    isDeleting = false;
+    skillIndex = (skillIndex + 1) % skills.length;
+  }
+  setTimeout(typeEffect, isDeleting ? 60 : 120);
+}
+typeEffect();
+
+    // Fade-in on scroll
+    const sections = document.querySelectorAll("section");
+    function revealOnScroll() {
+      const triggerBottom = window.innerHeight * 0.85;
+      sections.forEach(sec => {
+        const boxTop = sec.getBoundingClientRect().top;
+        if (boxTop < triggerBottom) {
+          sec.classList.add("visible");
+        }
+      });
+    }
+    window.addEventListener("scroll", revealOnScroll);
+    revealOnScroll();
+  </script>
+</body>
+</html>
